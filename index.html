@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eliakim y Guadalupe - Feliz Navidad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: radial-gradient(
+          circle at top,
+          #1b3b2b 0%,
+          #0d1f17 60%,
+          #07110c 100%
+        );
+        color: #fff;
+        font-family: 'Montserrat', sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+        text-align: center;
+        position: relative;
+      }
+
+      #snow {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .container {
+        position: relative;
+        z-index: 2;
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 50px 20px 80px;
+      }
+
+      .badge {
+        display: inline-block;
+        background: rgba(196, 30, 58, 0.85);
+        border: 1px solid #f5d061;
+        color: #fff;
+        padding: 6px 18px;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      h1 {
+        font-family: 'Great Vibes', cursive;
+        font-size: 4.2rem;
+        color: #f5d061;
+        text-shadow: 0 3px 15px rgba(245, 208, 97, 0.35);
+        margin-bottom: 10px;
+        line-height: 1.1;
+      }
+
+      .subtitle {
+        font-size: 1.05rem;
+        color: #d8e6df;
+        font-weight: 300;
+        margin-bottom: 40px;
+      }
+
+      .timer-section {
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(245, 208, 97, 0.3);
+        border-radius: 20px;
+        padding: 30px 20px;
+        margin-bottom: 45px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      .timer-title {
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: #f5d061;
+        margin-bottom: 22px;
+      }
+
+      .timer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        gap: 15px;
+      }
+
+      .time-box {
+        background: rgba(196, 30, 58, 0.25);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 14px;
+        padding: 18px 10px;
+      }
+
+      .time-box span {
+        display: block;
+        font-size: 2.2rem;
+        font-weight: 600;
+        color: #fff;
+      }
+
+      .time-box small {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: #f5d061;
+      }
+
+      .timeline {
+        margin: 50px 0;
+        text-align: left;
+        position: relative;
+        padding-left: 25px;
+        border-left: 2px solid rgba(245, 208, 97, 0.4);
+      }
+
+      .memory-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 28px;
+        position: relative;
+      }
+
+      .memory-card::before {
+        content: '❄';
+        position: absolute;
+        left: -35px;
+        top: 20px;
+        background: #c41e3a;
+        color: #fff;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        border: 2px solid #f5d061;
+      }
+
+      .memory-date {
+        color: #f5d061;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+      }
+
+      .memory-card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+      }
+
+      .memory-card p {
+        color: #d8e6df;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .love-letter {
+        background: linear-gradient(
+          145deg,
+          rgba(196, 30, 58, 0.35),
+          rgba(20, 45, 33, 0.75)
+        );
+        border: 1px solid #f5d061;
+        border-radius: 20px;
+        padding: 35px 25px;
+        margin-top: 40px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+      }
+
+      .love-letter h2 {
+        font-family: 'Great Vibes', cursive;
+        font-size: 2.8rem;
+        color: #f5d061;
+        margin-bottom: 15px;
+      }
+
+      .love-letter blockquote {
+        font-size: 1.25rem;
+        font-style: italic;
+        color: #fff;
+        line-height: 1.7;
+        margin-bottom: 18px;
+      }
+
+      .love-letter blockquote p + p {
+        margin-top: 15px;
+      }
+
+      .signature {
+        font-size: 0.95rem;
+        color: #f5d061;
+        font-weight: 600;
+      }
+
+      .timelapse-section {
+        margin-top: 55px;
+        background: rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(245, 208, 97, 0.35);
+        border-radius: 22px;
+        padding: 30px 20px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+      }
+
+      .timelapse-section h2 {
+        font-family: 'Great Vibes', cursive;
+        font-size: 2.8rem;
+        color: #f5d061;
+        margin-bottom: 6px;
+      }
+
+      .timelapse-sub {
+        font-size: 0.9rem;
+        color: #d8e6df;
+        margin-bottom: 22px;
+      }
+
+      .player-frame {
+        position: relative;
+        max-width: 600px;
+        margin: 0 auto;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 2px solid rgba(245, 208, 97, 0.5);
+        background: #0b1912;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      }
+
+      .slide-image-wrapper {
+        position: relative;
+        width: 100%;
+        height: 380px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #163023, #2b1219);
+      }
+
+      .slide-image-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center;
+        transition: transform 3.5s ease-out;
+        transform: scale(1);
+      }
+
+      .slide-image-wrapper img.zooming {
+        transform: scale(1);
+      }
+
+      .photo-placeholder {
+        padding: 30px;
+        color: #f5d061;
+        font-size: 1.05rem;
+        line-height: 1.5;
+        display: none;
+      }
+
+      .slide-caption-area {
+        background: rgba(7, 17, 12, 0.95);
+        padding: 18px 20px 20px;
+        text-align: left;
+      }
+
+      .slide-date {
+        display: inline-block;
+        background: #c41e3a;
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 20px;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+      }
+
+      .slide-caption {
+        font-size: 1.05rem;
+        color: #fff;
+        font-weight: 400;
+        line-height: 1.65;
+      }
+
+      .progress-bar-container {
+        width: 100%;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .progress-bar {
+        height: 100%;
+        width: 0%;
+        background: #f5d061;
+        transition: width 0.08s linear;
+      }
+
+      .player-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 14px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+      }
+
+      .ctrl-btn {
+        background: rgba(196, 30, 58, 0.8);
+        border: 1px solid #f5d061;
+        color: #fff;
+        padding: 8px 18px;
+        border-radius: 30px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 0.85rem;
+        cursor: pointer;
+      }
+
+      .ctrl-btn:hover {
+        background: #c41e3a;
+      }
+
+      .slide-counter {
+        font-size: 0.85rem;
+        color: #f5d061;
+        font-weight: 600;
+        min-width: 60px;
+      }
+
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 3.1rem;
+        }
+        .time-box span {
+          font-size: 1.7rem;
+        }
+        .slide-image-wrapper {
+          height: 290px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="snow"></canvas>
+
+    <div class="container">
+      <div class="badge">🎄 Feliz Navidad, Mi Amor 🎄</div>
+      <h1>Eliakim y Guadalupe</h1>
+      <p class="subtitle">
+        Cada segundo a tu lado desde el 28 de octubre de 2023
+      </p>
+
+      <div class="timer-section">
+        <div class="timer-title">Tiempo juntos en esta historia</div>
+        <div class="timer-grid">
+          <div class="time-box">
+            <span id="years">0</span>
+            <small>Años</small>
+          </div>
+          <div class="time-box">
+            <span id="days">0</span>
+            <small>Días</small>
+          </div>
+          <div class="time-box">
+            <span id="hours">00</span>
+            <small>Horas</small>
+          </div>
+          <div class="time-box">
+            <span id="minutes">00</span>
+            <small>Minutos</small>
+          </div>
+          <div class="time-box">
+            <span id="seconds">00</span>
+            <small>Segundos</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="memory-card">
+          <div class="memory-date">28 DE OCTUBRE, 2023</div>
+          <h3>El comienzo de nosotros ❤️</h3>
+          <p>
+            El día que empezamos oficialmente nuestra historia juntos. Desde ese
+            momento todo cambió para mejor.
+          </p>
+        </div>
+
+        <div class="memory-card">
+          <div class="memory-date">NUESTROS MOMENTOS</div>
+          <h3>Risas, aventuras y recuerdos ✨</h3>
+          <p>
+            Cada salida, cada charla y cada abrazo que fuimos sumando en este
+            camino.
+          </p>
+        </div>
+
+        <div class="memory-card">
+          <div class="memory-date">NAVIDAD 2026</div>
+          <h3>Otra Navidad juntos 🎁</h3>
+          <p>
+            Celebrando estas fiestas agradecido por tenerte en mi vida un año
+            más.
+          </p>
+        </div>
+      </div>
+
+      <div class="timelapse-section">
+        <h2>Nuestro Time-Lapse</h2>
+        <p class="timelapse-sub">
+          Un recorrido rápido por cada lindo momento juntos
+        </p>
+
+        <div class="player-frame">
+          <div class="slide-image-wrapper">
+            <img id="slide-img" alt="Recuerdo de Eliakim y Guadalupe" />
+            <div class="photo-placeholder" id="photo-placeholder">
+              📸 Sube tus fotos (1.jpg, 2.JPG, 3.jpg, 4.jpg, 5.jpg, 6.jpg y
+              7.jpg) al repositorio para verlas aquí
+            </div>
+          </div>
+          <div class="slide-caption-area">
+            <span class="slide-date" id="slide-date"></span>
+            <div class="slide-caption" id="slide-caption"></div>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <button class="ctrl-btn" id="prev-btn">⏮ Anterior</button>
+          <button class="ctrl-btn" id="play-pause-btn">⏸ Pausar</button>
+          <button class="ctrl-btn" id="next-btn">Siguiente ⏭</button>
+          <span class="slide-counter" id="slide-counter">1 / 7</span>
+        </div>
+      </div>
+
+      <div class="love-letter">
+        <h2>Para vos, Guadalupe</h2>
+        <blockquote>
+          <p>
+            Decidí poner estas fotos no por su belleza, sino por la cantidad de
+            primeras veces de algo para uno o para los dos en una misma foto, y
+            creo que eso termina definiendo nuestra relación. Compartimos tantas
+            primeras veces uno con el otro que hoy ya no sabemos qué hacer uno
+            con el otro, pero igual así decidimos estar juntos y decidimos seguir
+            buscando ese algo de primera vez para hacer juntos.
+          </p>
+          <p>
+            No me arrepiento de absolutamente nada. Me encantaría que sigamos
+            encontrando más primeras veces uno del otro.
+          </p>
+        </blockquote>
+        <div class="signature">TE AMO y FELIZ NAVIDAD ❤️</div>
+      </div>
+    </div>
+
+    <script>
+      // ===== Contador desde el 28 de octubre de 2023 =====
+      const startDate = new Date(2023, 9, 28, 0, 0, 0);
+
+      function updateTimer() {
+        const now = new Date();
+        let years = now.getFullYear() - startDate.getFullYear();
+        let lastAnniversary = new Date(startDate);
+        lastAnniversary.setFullYear(startDate.getFullYear() + years);
+
+        if (now < lastAnniversary) {
+          years--;
+          lastAnniversary.setFullYear(startDate.getFullYear() + years);
+        }
+
+        const diff = now - lastAnniversary;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('years').textContent = years;
+        document.getElementById('days').textContent = days;
+        document.getElementById('hours').textContent = String(hours).padStart(
+          2,
+          '0',
+        );
+        document.getElementById('minutes').textContent = String(
+          minutes,
+        ).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(
+          seconds,
+        ).padStart(2, '0');
+      }
+
+      setInterval(updateTimer, 1000);
+      updateTimer();
+
+      // ===== Time-lapse =====
+      const momentos = [
+        {
+          imagen: '1.jpg',
+          fecha: 'FOTO 1',
+          texto:
+            'Esta es la primera foto donde estamos uno al lado del otro, y se podría decir que acá empezó todo.',
+        },
+        {
+          imagen: '2.JPG',
+          fecha: 'FOTO 2',
+          texto:
+            'Acá fue nuestro primer viaje. Contra todo pronóstico tenía miedo de que saliera mal, y terminó saliendo perfecto; menos la parte económica, pero salió perfecto.',
+        },
+        {
+          imagen: '3.jpg',
+          fecha: 'FOTO 3',
+          texto:
+            'Esa fue la primera rosa que te regalaron y la primera rosa que te regalé yo. También fue nuestra primera Navidad juntos; estábamos en Carlos Paz. Ese día fue una hermosa Navidad y un hermoso momento.',
+        },
+        {
+          imagen: '4.jpg',
+          fecha: 'FOTO 4',
+          texto:
+            'Fue nuestro primer Año Nuevo. Fuimos a comer a lo súper rico y volvimos para seguir pasándola bien en Córdoba. Nos despertamos juntitos y enamorados, con mucha resaca, jejeje.',
+        },
+        {
+          imagen: '5.jpg',
+          fecha: 'FOTO 5',
+          texto:
+            'Esa fue lo que rescaté de nuestra primera lista de metas para 2024, y pensar que todavía no la hicimos para 2028. Son cuatro listas de metas diferentes y en todas cumplimos la mayoría.',
+        },
+        {
+          imagen: '6.jpg',
+          fecha: 'FOTO 6',
+          texto:
+            'Ese fue nuestro primer San Valentín. Organicé una hermosa cita, pero salió mal porque no sabíamos qué hacer y demás. Igual así fuimos, comimos, tomamos y brindamos por nuestro amor, y dijimos “por más San Valentín juntos”. Ahora estamos en camino a festejar nuestro cuarto San Valentín juntos.',
+        },
+        {
+          imagen: '7.jpg',
+          fecha: 'FOTO 7',
+          texto:
+            'Acá fue la primera vez tuya en Buenos Aires, en el Obelisco. La pasamos tan lindo esos días, y estábamos tan cansados que era difícil hasta mantenernos despiertos a la noche, pero logramos hacer el 80% de las cosas que queríamos y dejamos el 20% para volver. ¿Volverías a ir conmigo a Buenos Aires?',
+        },
+      ];
+
+      let currentIndex = 0;
+      let isPlaying = true;
+      const slideDuration = 3500;
+      let elapsed = 0;
+      const tickRate = 50;
+
+      const slideImg = document.getElementById('slide-img');
+      const placeholder = document.getElementById('photo-placeholder');
+      const slideDate = document.getElementById('slide-date');
+      const slideCaption = document.getElementById('slide-caption');
+      const slideCounter = document.getElementById('slide-counter');
+      const progressBar = document.getElementById('progress-bar');
+      const playPauseBtn = document.getElementById('play-pause-btn');
+
+      // Si una foto no existe, se muestra el aviso en lugar de la imagen
+      slideImg.onerror = function () {
+        slideImg.style.display = 'none';
+        placeholder.style.display = 'block';
+      };
+
+      function showSlide(index) {
+        currentIndex = (index + momentos.length) % momentos.length;
+        const item = momentos[currentIndex];
+
+        slideImg.classList.remove('zooming');
+        slideImg.style.display = 'block';
+        placeholder.style.display = 'none';
+        slideImg.src = item.imagen;
+
+        void slideImg.offsetWidth;
+        slideImg.classList.add('zooming');
+
+        slideDate.textContent = item.fecha;
+        slideCaption.textContent = item.texto;
+        slideCounter.textContent = currentIndex + 1 + ' / ' + momentos.length;
+
+        elapsed = 0;
+        progressBar.style.width = '0%';
+      }
+
+      setInterval(function () {
+        if (!isPlaying) return;
+        elapsed += tickRate;
+        const pct = Math.min((elapsed / slideDuration) * 100, 100);
+        progressBar.style.width = pct + '%';
+        if (elapsed >= slideDuration) {
+          showSlide(currentIndex + 1);
+        }
+      }, tickRate);
+
+      document
+        .getElementById('prev-btn')
+        .addEventListener('click', function () {
+          showSlide(currentIndex - 1);
+        });
+
+      document
+        .getElementById('next-btn')
+        .addEventListener('click', function () {
+          showSlide(currentIndex + 1);
+        });
+
+      playPauseBtn.addEventListener('click', function () {
+        isPlaying = !isPlaying;
+        playPauseBtn.textContent = isPlaying ? '⏸ Pausar' : '▶ Reproducir';
+      });
+
+      showSlide(0);
+
+      // ===== Nieve =====
+      const canvas = document.getElementById('snow');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', function () {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const flakes = Array.from({ length: 85 }, function () {
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 3.2 + 1,
+          d: Math.random() * 1 + 0.5,
+        };
+      });
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+        }
+        ctx.fill();
+        moveSnow();
+      }
+
+      let angle = 0;
+      function moveSnow() {
+        angle += 0.005;
+        for (const f of flakes) {
+          f.y += Math.pow(f.d, 2) + 0.6;
+          f.x += Math.sin(angle) * 0.6;
+          if (f.y > height) {
+            f.y = -5;
+            f.x = Math.random() * width;
+          }
+        }
+      }
+
+      function animate() {
+        drawSnow();
+        requestAnimationFrame(animate);
+      }
+      animate();
+    </script>
+  </body>
+</html>
